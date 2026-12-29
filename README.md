@@ -1,5 +1,7 @@
 # Nomine Lipsum
 
+> **No longer maintained.** Existing versions still work, but there will be no further updates or fixes.
+
 Pick a random name from a list of the most popular names in the United States.
 
 ## Usage
