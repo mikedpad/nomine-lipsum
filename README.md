@@ -1,6 +1,6 @@
 # Nomine Lipsum
 
-> **No longer maintained.** Existing versions still work, but there will be no further updates or fixes.
+> **No longer maintained.** Version 5.0.1 is the last release. Existing versions still work, but there will be no further updates or fixes.
 
 Pick a random name from a list of the most popular names in the United States.
 

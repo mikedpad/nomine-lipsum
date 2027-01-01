@@ -1,6 +1,6 @@
 {
   "name": "nomine-lipsum",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "A random name generator from the most popular names in the United States.",
   "license": "MIT",
   "repository": {
@@ -25,9 +25,14 @@
   },
   "exports": {
     ".": {
-      "types": "./lib/index.d.ts",
-      "import": "./lib/index.js",
-      "require": "./lib/umd/index.cjs",
+      "import": {
+        "types": "./lib/index.d.ts",
+        "default": "./lib/index.js"
+      },
+      "require": {
+        "types": "./lib/umd/index.d.cts",
+        "default": "./lib/umd/index.cjs"
+      },
       "default": "./lib/index.js"
     }
   },
@@ -58,7 +63,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build:db": "node --loader ts-node/esm src/__generate__/generateData.ts",
-    "build:types": "tsc --emitDeclarationOnly -p tsconfig.json",
+    "build:types": "tsc --emitDeclarationOnly -p tsconfig.json && node -e \"fs.copyFileSync('src/types/index.d.cts','lib/umd/index.d.cts')\"",
     "build:lib": "rimraf lib && rollup -c && npm run build:types",
     "build": "npm run build:db && npm run build:lib",
     "prepare": "npm run build:lib",
